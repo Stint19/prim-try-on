@@ -1,0 +1,23 @@
+# Node modules
+node_modules/
+
+# Uploads (user-generated content)
+uploads/
+
+# Database
+db.json
+
+# Zip archives
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Админ-панель — примерочная</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <header>
+    <h1>Админ-панель</h1>
+    <nav><a href="/">Главная</a> | <a href="/try-on" target="_blank">Клиентская панель</a></nav>
+  </header>
+
+  <section class="card">
+    <h2>Загрузка модели</h2>
+    <form id="form-model" enctype="multipart/form-data">
+      <label>Название модели
+        <input type="text" name="name" required>
+      </label>
+      <label>PNG с прозрачным фоном
+        <input type="file" name="image" accept="image/png,image/webp" required>
+      </label>
+      <button type="submit">Загрузить модель</button>
+      <span class="status" id="status-model"></span>
+    </form>
+    <div id="models-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Загрузка одежды</h2>
+    <form id="form-clothes" enctype="multipart/form-data">
+      <label>Название вещи
+        <input type="text" name="name" required>
+      </label>
+      <label>Категория
+        <select name="categoryKey" id="categorySelect"></select>
+      </label>
+      <label>Тонкая настройка слоя (смещение z, по умолчанию 0)
+        <input type="number" name="zIndexOffset" value="0" step="1">
+      </label>
+      <label>PNG с прозрачным фоном
+        <input type="file" name="image" accept="image/png,image/webp" required>
+      </label>
+      <button type="submit">Загрузить ве��ь</button>
+      <span class="status" id="status-clothes"></span>
+    </form>
+    <div id="clothes-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Конструктор совмещений</h2>
+    <div class="row">
+      <div class="col">
+        <label>Выберите модель
+          <select id="editorModel"></select>
+        </label>
+        <label>Фильтр по категории
+          <select id="filterCategory">
+            <option value="">Все</option>
+          </select>
+        </label>
+        <div id="clothesToAlign"></div>
+      </div>
+      <div class="col">
+        <div id="editorPanel">
+          <div id="viewport">
+            <div id="canvas"></div>
+          </div>
+          <div id="controls">
+            <div class="ctrl">
+              <label>X <input type="number" id="ctrlX" step="1"></label>
+              <label>Y <input type="number" id="ctrlY" step="1"></label>
+            </div>
+            <div class="ctrl">
+              <label>Масштаб <input type="number" id="ctrlScale" step="0.01" min="0.01" value="1"></label>
+              <label>Поворот (°) <input type="number" id="ctrlRotation" step="1" value="0"></label>
+            </div>
+            <div class="ctrl">
+              Подсказка: тащите мышью для перемещения; колесо — масштаб; Shift+колесо — поворот.
+            </div>
+            <div class="ctrl">
+              <button id="btnSave" disabled>Сохранить</button>
+              <button id="btnReset" disabled>Сбросить</button>
+              <button id="btnDelete" disabled>Удалить совмещение</button>
+              <span class="status" id="status-editor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

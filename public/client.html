@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Клиентская панель — примерочная</title>
+  <link rel="stylesheet" href="/client.css" />
+</head>
+<body>
+  <header>
+    <h1>Онлайн примерочная</h1>
+    <nav><a href="/">Главная</a> | <a href="/admin" target="_blank">Админ-панель</a></nav>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <div class="col left">
+        <label>Выберите модель
+          <select id="modelSelect"></select>
+        </label>
+        <div id="filters"></div>
+        <div id="catalog"></div>
+      </div>
+      <div class="col right">
+        <div id="viewport">
+          <div id="canvas"></div>
+        </div>
+        <div class="toolbar">
+          <button id="btnClear">Очистить образ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/client.js"></script>
+</body>
+</html>
